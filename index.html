@@ -278,7 +278,6 @@ textarea{resize:vertical;font-size:13px}
 
 /* guida regole + punto di domanda luminoso */
 .wrap{padding-bottom:calc(max(32px,env(safe-area-inset-bottom)) + 72px)}
-.remind{padding-right:78px}
 .help-fab{position:fixed;z-index:9;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));width:52px;height:52px;border-radius:50%;
   font-family:var(--font-display);font-weight:700;font-size:27px;line-height:1;color:#2b1200;
   background:linear-gradient(165deg,rgba(255,228,184,.98),rgba(255,150,70,.95));border:1px solid rgba(255,255,255,.65);
@@ -338,15 +337,62 @@ textarea{resize:vertical;font-size:13px}
 .closed-add{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:8px;align-items:end}
 .closed-add .pill{height:48px}
 .sheet-card{max-height:none}
-/* promemoria del venerdi */
-.remind{position:fixed;z-index:8;left:50%;bottom:max(16px,env(safe-area-inset-bottom));width:min(calc(100% - 28px),492px);margin-left:calc(min(calc(100% - 28px),492px)/-2);display:flex;flex-direction:column;gap:6px;padding:16px 18px 14px;border-color:rgba(255,200,140,.5)}
+/* promemoria del venerdi (barra compatta) */
+.remind{position:fixed;z-index:8;left:max(16px,calc(50% - 244px));bottom:max(16px,env(safe-area-inset-bottom));width:min(calc(100% - 100px),430px);display:flex;flex-direction:column;gap:6px;padding:11px 12px 12px 16px;border-radius:24px;border-color:rgba(255,200,140,.5)}
 .remind[hidden]{display:none}
-.remind .lbl{color:var(--amber)}
-.remind h3{font-family:var(--font-display);font-weight:700;font-size:20px;line-height:1.2}
-.remind p{font-size:13px;color:var(--ink-2)}
+.rm-top{display:flex;align-items:flex-start;gap:8px}
+.rm-txt{flex:1;min-width:0;cursor:pointer}
+.remind .lbl{color:var(--amber);font-size:11px}
+.remind h3{font-family:var(--font-display);font-weight:700;font-size:16px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.remind.open h3{white-space:normal}
+.rm-x{flex:none;width:28px;height:28px;border-radius:50%;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.18);font-size:18px;line-height:1;display:grid;place-items:center;color:var(--ink)}
+.rm-row{display:flex;align-items:center;gap:10px}
+.remind p{flex:1;min-width:0;font-size:12.5px;line-height:1.35;color:var(--ink-2);margin:0}
 .remind p b{color:var(--ink);font-weight:700}
-.remind .miss{color:#ffd0a0}
-.remind .btn-row{margin-top:6px}
+.remind .rm-flag{color:#ffd0a0}
+.remind .nw{white-space:nowrap}
+.rm-txt .lbl::after{content:"";display:inline-block;width:6px;height:6px;border-right:1.8px solid currentColor;border-bottom:1.8px solid currentColor;transform:rotate(45deg) translateY(-2px);margin-left:8px;transition:transform .45s var(--spring)}
+.remind.open .rm-txt .lbl::after{transform:rotate(-135deg) translate(-1px,-1px)}
+.remind .rm-more{display:none;margin-top:4px;color:#ffd0a0}
+.remind.open .rm-more{display:block}
+.remind .rm-row .pill{flex:none;height:34px;padding:0 14px;font-size:13px}
+/* stato giornata e mezze ore */
+.field[hidden]{display:none}
+.day-opts{display:flex;gap:8px;align-items:center;margin-top:12px}
+.stat{display:flex;flex:1;min-width:0;gap:6px}
+.stat button,.half{height:38px;border-radius:14px;font-size:13px;font-weight:700;color:var(--ink);background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);box-shadow:inset 0 1px 0 rgba(255,255,255,.2);transition:transform .5s var(--spring),background .3s,color .3s,border-color .3s,box-shadow .3s}
+.stat button{flex:1;min-width:0;padding:0 4px}
+.half{flex:none;padding:0 12px}
+.stat button[aria-checked=true],.half[aria-pressed=true]{background:linear-gradient(165deg,rgba(255,255,255,.72),rgba(255,255,255,.46));color:#0e2231;border-color:rgba(255,255,255,.55);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.9),0 4px 12px -6px rgba(0,0,0,.45)}
+/* annulla */
+.undo{position:fixed;z-index:12;left:max(16px,calc(50% - 244px));width:min(calc(100% - 100px),430px);bottom:calc(max(16px,env(safe-area-inset-bottom)) + 8px);display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;border-radius:22px;font-size:14px}
+.undo[hidden]{display:none}
+body.rm-on .undo{bottom:calc(max(16px,env(safe-area-inset-bottom)) + 112px)}
+.undo .link{flex:none;font-size:14px;font-weight:700;padding:6px 4px}
+/* riepilogo settimane */
+.weeks{padding:16px 12px 14px}
+.weeks[hidden]{display:none}
+.wk{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;text-align:left;padding:10px 12px;border-radius:16px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);color:var(--ink)}
+.wk+.wk{margin-top:6px}
+.wk.cur{border-color:rgba(255,255,255,.3);background:rgba(255,255,255,.1)}
+.wk-l{min-width:0;display:flex;flex-direction:column;gap:5px}
+.wk-d{font-size:13px;font-weight:600}
+.wk-tags{display:flex;flex-wrap:wrap;gap:4px}
+.wk-tags i{font-style:normal;font-size:11px;font-weight:600;padding:2px 8px;border-radius:999px;background:rgba(255,255,255,.12);color:var(--ink-2)}
+.wk-tags i.m{background:rgba(255,174,74,.25);color:#ffd9a8}
+.wk-tags i.s{background:rgba(95,227,214,.18);color:#bff4ee}
+.wk-h{flex:none;font-family:var(--font-display);font-weight:700;font-size:20px;font-variant-numeric:tabular-nums}
+.weeks .link{margin:8px 0 0 4px}
+/* impostazioni: o questo o quello, opzioni avanzate */
+.modesw{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;border-radius:18px;background:rgba(0,0,0,.22);box-shadow:inset 0 2px 6px rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.08)}
+.modesw button{height:40px;border-radius:14px;font-size:14px;font-weight:700;color:var(--ink-2);transition:transform .5s var(--spring),background .3s,color .3s,box-shadow .3s}
+.modesw button[aria-pressed=true]{color:#0e2231;background:linear-gradient(165deg,rgba(255,255,255,.72),rgba(255,255,255,.46));box-shadow:inset 0 1.5px 0 rgba(255,255,255,.9),0 4px 12px -6px rgba(0,0,0,.45)}
+.adv-toggle{display:flex;align-items:center;justify-content:space-between;width:100%;padding:12px 4px 4px;font-size:14px;font-weight:700;color:var(--ink);border-top:1px solid rgba(255,255,255,.14);margin-top:4px}
+.adv-toggle svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;transition:transform .5s var(--spring)}
+.adv-toggle[aria-expanded=true] svg{transform:rotate(180deg)}
+#adv{display:flex;flex-direction:column;gap:12px}
+#adv[hidden]{display:none}
+#adv .opts{border-top:0;padding-top:4px}
 /* traguardi */
 .fx{position:fixed;inset:0;z-index:30;pointer-events:none;overflow:hidden}
 .fx i{position:absolute;left:50%;top:38%;width:12px;height:12px;border-radius:50%;background:radial-gradient(circle at 30% 30%,#fff,var(--c,#ffae4a));box-shadow:0 0 14px -2px var(--c,#ffae4a)}
@@ -427,6 +473,12 @@ button.warn:active:not(:disabled){transform:scale(.97)}
         <span class="thumb" id="thumb" aria-hidden="true"></span>
       </div>
     </div>
+    <div class="day-opts" id="dayOpts">
+      <div class="stat" id="stat" role="radiogroup" aria-label="Tipo di giornata">
+        <button type="button" role="radio" data-s="P" aria-checked="false">Presente</button><button type="button" role="radio" data-s="SW" aria-checked="false">Smart</button><button type="button" role="radio" data-s="A" aria-checked="false">Assente</button>
+      </div>
+      <button class="half" id="halfBtn" type="button" aria-pressed="false">+ ½ ora</button>
+    </div>
     <div class="sig-row" id="sigRow" hidden>
       <label class="chk"><input id="sigChk" type="checkbox"><span class="box"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span>Firmato dal tutor sul modulo</span></label>
       <button class="link" id="sigUpTo" type="button">Firmati tutti fino a qui</button>
@@ -454,6 +506,12 @@ button.warn:active:not(:disabled){transform:scale(.97)}
       <span id="lgSig"><i class="lg-sig"></i>Firma mancante</span>
       <span><i class="lg-end"></i><span id="lgEnd">800 ore</span></span>
     </div>
+  </section>
+
+  <section class="glass weeks" id="weeksSec" aria-labelledby="weeksTitle" hidden>
+    <div class="cal-head"><h2 id="weeksTitle">Settimane</h2></div>
+    <div id="weeks"></div>
+    <button class="link" id="weeksMore" type="button" hidden>Mostra tutte</button>
   </section>
 </main>
 
@@ -493,10 +551,20 @@ button.warn:active:not(:disabled){transform:scale(.97)}
 
 <!-- promemoria del venerdì -->
 <div class="remind glass" id="remind" role="status" hidden>
-  <div class="lbl" id="rmKicker"></div>
-  <h3 id="rmTitle"></h3>
-  <p id="rmBody"></p>
-  <div class="btn-row"><button class="pill primary" id="rmDone" type="button">Inviato</button><button class="pill" id="rmLater" type="button">Più tardi</button></div>
+  <div class="rm-top">
+    <div class="rm-txt" id="rmTap" role="button" tabindex="0" aria-expanded="false">
+      <div class="lbl" id="rmKicker"></div>
+      <h3 id="rmTitle"></h3>
+    </div>
+    <button class="rm-x" id="rmLater" type="button" aria-label="Più tardi">×</button>
+  </div>
+  <div class="rm-row"><p id="rmBody"></p><button class="pill primary" id="rmDone" type="button">Inviato</button></div>
+</div>
+
+<!-- annulla -->
+<div class="undo glass" id="undo" role="status" hidden>
+  <span id="undoTxt"></span>
+  <button class="link" id="undoBtn" type="button">Annulla</button>
 </div>
 
 <!-- dialogo impostazioni -->
@@ -521,13 +589,19 @@ button.warn:active:not(:disabled){transform:scale(.97)}
     </div>
     <div class="field-row two">
       <div class="field"><label for="fStart">Primo giorno</label><input id="fStart" type="date"></div>
-      <div class="field"><label for="fEnd">Ultimo giorno</label><input id="fEnd" type="date"></div>
-    </div>
-    <div class="field-row two">
       <div class="field"><label for="fPerDay">Ore al giorno</label><input id="fPerDay" type="number" inputmode="numeric" min="1" max="10" step="1" value="8"></div>
-      <div class="field"><label for="fTotal">Ore totali</label><input id="fTotal" type="number" inputmode="numeric" min="1" max="5000" step="1" value="800"></div>
     </div>
+    <div class="field">
+      <label id="modeLbl">Quanto dura il tirocinio? Scegline uno solo</label>
+      <div class="modesw" id="modeSw" role="group" aria-labelledby="modeLbl">
+        <button type="button" data-m="total" aria-pressed="true">Ore totali</button><button type="button" data-m="end" aria-pressed="false">Data di fine</button>
+      </div>
+    </div>
+    <div class="field" id="fldTotal"><label for="fTotal">Ore totali</label><input id="fTotal" type="number" inputmode="numeric" min="1" max="5000" step="1" value="800"></div>
+    <div class="field" id="fldEnd" hidden><label for="fEnd">Ultimo giorno</label><input id="fEnd" type="date"></div>
     <span class="hint" id="rangeHint"></span>
+    <button class="adv-toggle" id="advBtn" type="button" aria-expanded="false" aria-controls="adv"><span id="advLbl">Opzioni avanzate</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+    <div id="adv" hidden>
     <div class="opts">
       <div class="field"><label>Giorni di chiusura (ferie, ponti, ufficio chiuso)</label>
         <div class="closed-add">
@@ -542,11 +616,6 @@ button.warn:active:not(:disabled){transform:scale(.97)}
       <label class="chk"><input id="fRemind" type="checkbox" checked><span class="box"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span>Ricordami ogni venerdì di mandare il resoconto</span></label>
       <label class="chk"><input id="fSigns" type="checkbox" checked><span class="box"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span>Tieni traccia delle firme del tutor sul modulo ore</span></label>
     </div>
-    <p class="err" id="shErr" role="alert"></p>
-    <div class="sheet-actions">
-      <button class="pill primary" id="shSave" type="button">Salva</button>
-      <button class="pill" id="shCancel" type="button">Annulla</button>
-    </div>
     <div class="backup">
       <div class="lbl" id="bkTitle">Backup</div>
       <p class="sub only-settings" id="bkLead">I dati restano solo in questo browser. Se cambi telefono o cancelli i dati del browser li perdi: ogni tanto salva un backup.</p>
@@ -560,6 +629,12 @@ button.warn:active:not(:disabled){transform:scale(.97)}
       <div class="btn-row"><button class="pill" id="bkImport" type="button">Importa testo</button></div>
       <p class="ok" id="bkMsg" role="status"></p>
       <button class="link danger only-settings" id="resetBtn" type="button">Cancella tutti i dati</button>
+    </div>
+    </div>
+    <p class="err" id="shErr" role="alert"></p>
+    <div class="sheet-actions">
+      <button class="pill primary" id="shSave" type="button">Salva</button>
+      <button class="pill" id="shCancel" type="button">Annulla</button>
     </div>
   </div>
 </div>
@@ -632,7 +707,7 @@ const fmtShort=d=>d.toLocaleDateString('it-IT',{weekday:'short',day:'numeric',mo
 const LS='ore-tirocinio-v1';
 
 let today=startOfDay(new Date());
-const state={config:null,hours:{},sent:{},signed:{},updated:0,owner:null,sel:key(today),view:{y:today.getFullYear(),m:today.getMonth()}};
+const state={config:null,hours:{},sent:{},signed:{},status:{},updated:0,owner:null,sel:key(today),view:{y:today.getFullYear(),m:today.getMonth()}};
 let calc=null;
 let cloud=null,cloudFailed=false;
 let ringReady=false,warnHTML='',lastV=null,lastTotal='',firstDay=true,gridKey=null,slideDir=0;
@@ -661,7 +736,7 @@ function tween(el,to,fmt,dur){
   const t0=performance.now();
   (function step(t){
     const p=Math.min(1,(t-t0)/(dur||700)),e=1-Math.pow(1-p,3);
-    el.textContent=fmt(Math.round(from+(to-from)*e));
+    el.textContent=fmt(p<1?Math.round(from+(to-from)*e):to);
     if(p<1)tweens.set(el,requestAnimationFrame(step));
   })(t0);
 }
@@ -688,10 +763,18 @@ function validateConfig(c){
 function clean(h){
   const o={};
   for(const k in (h||{})){
-    if(validDate(k)){const v=Number(h[k]);if(Number.isInteger(v)&&v>=0&&v<=12)o[k]=v;}
+    if(validDate(k)){const v=Number(h[k]);if(isFinite(v)&&v>=0&&v<=12&&Math.round(v*2)===v*2)o[k]=v;}
   }
   return o;
 }
+/* stato della giornata: si salva solo lo smart working (presenza e assenza si ricavano dalle ore) */
+function cleanStatus(h){
+  const o={};let n=0;
+  for(const k in (h||{}))if(validDate(k)&&h[k]==='SW'&&n++<1500)o[k]='SW';
+  return o;
+}
+const fq=v=>nf.format(v);
+const fc=v=>{const w=Math.floor(v);return v-w>0?(w?w+'½':'½'):String(w);};
 function cleanSent(h){
   const o={};let n=0;
   for(const k in (h||{}))if(validDate(k)&&h[k]===true&&n++<1500)o[k]=true;
@@ -703,7 +786,7 @@ function setSync(s){
 }
 function saveLocal(){
   try{
-    localStorage.setItem(LS,JSON.stringify({v:1,config:state.config,hours:state.hours,sent:state.sent,signed:state.signed,updated:state.updated,owner:state.owner}));
+    localStorage.setItem(LS,JSON.stringify({v:1,config:state.config,hours:state.hours,sent:state.sent,signed:state.signed,status:state.status,updated:state.updated,owner:state.owner}));
     return true;
   }catch(e){return false;}
 }
@@ -716,7 +799,7 @@ function load(){
   try{
     const o=JSON.parse(localStorage.getItem(LS)||'null');
     const cfg=o&&validateConfig(o.config);
-    return cfg?{config:cfg,hours:clean(o.hours),sent:cleanSent(o.sent),signed:cleanSent(o.signed),updated:Number(o.updated)||0,owner:o.owner||null}:null;
+    return cfg?{config:cfg,hours:clean(o.hours),sent:cleanSent(o.sent),signed:cleanSent(o.signed),status:cleanStatus(o.status),updated:Number(o.updated)||0,owner:o.owner||null}:null;
   }catch(e){return null;}
 }
 const DEFAULT_CFG=()=>({name:'',start:key(today),total:800,perDay:8,days:[1,2,3,4,5],closed:[],recipient:'',remind:true,signs:true});
@@ -740,15 +823,71 @@ function applyConfig(cfg){
 }
 
 /* ---------- azioni ---------- */
+let pendingHalf=null;
+const halfOn=k=>pendingHalf===k||(state.hours[k]!==undefined&&state.hours[k]%1!==0);
+function effStatus(k){
+  const v=state.hours[k];
+  if(v===undefined)return closedWorkDay(k)?'A':null;
+  if(v===0)return 'A';
+  return state.status[k]==='SW'?'SW':'P';
+}
 function setHours(k,v){
   if(!state.config)return;
+  hideUndo();
   const before=calc?levelOf(calc.done):0;
-  if(v===null)delete state.hours[k];else state.hours[k]=v;
+  if(v===null){delete state.hours[k];delete state.status[k];}
+  else{state.hours[k]=v;if(v===0)delete state.status[k];}
+  pendingHalf=null;
   state.updated=Date.now();save();render();
   const after=levelOf(calc.done);
   pulseAfterChange();
   if(after>before)celebrate(after);
 }
+function setStatus(k,st){
+  if(!state.config)return;
+  const cur=effStatus(k);if(cur===st)return;
+  const v=state.hours[k],sn=snap([k]);
+  if(st==='A'){
+    setHours(k,0);
+    if(v!==undefined&&v>0)showUndo('Giorno segnato come assente',sn);
+    return;
+  }
+  hideUndo();
+  if(st==='SW')state.status[k]='SW';else delete state.status[k];
+  if(v===undefined||v===0)setHours(k,FULL);
+  else{state.updated=Date.now();save();render();}
+}
+/* annulla (solo l'ultima azione, per qualche secondo) */
+let undoSnap=null,undoTimer=null;
+function snap(keys){
+  const o={keys:keys.slice(),h:{},st:{},sg:{}};
+  keys.forEach(k=>{o.h[k]=state.hours[k];o.st[k]=state.status[k];o.sg[k]=state.signed[k];});
+  return o;
+}
+function restoreSnap(o){
+  o.keys.forEach(k=>{
+    if(o.h[k]===undefined)delete state.hours[k];else state.hours[k]=o.h[k];
+    if(o.st[k]===undefined)delete state.status[k];else state.status[k]=o.st[k];
+    if(o.sg[k]===undefined)delete state.signed[k];else state.signed[k]=o.sg[k];
+  });
+  state.updated=Date.now();save();render();
+}
+function showUndo(text,o){
+  const el=$('undo');
+  undoSnap=o;$('undoTxt').textContent=text;
+  clearTimeout(undoTimer);
+  if(el.getAnimations)el.getAnimations().forEach(a=>a.cancel());
+  if(el.hidden){el.hidden=false;anim(el,[{opacity:0,transform:'translateY(24px) scale(.94)'},{opacity:1,transform:'none'}],{duration:520});}
+  undoTimer=setTimeout(hideUndo,7000);
+}
+function hideUndo(){
+  clearTimeout(undoTimer);undoSnap=null;
+  const el=$('undo');if(el.hidden)return;
+  const fin=()=>{if(!undoSnap)el.hidden=true;};
+  const a=anim(el,[{opacity:1,transform:'none'},{opacity:0,transform:'translateY(18px) scale(.95)'}],{duration:260,easing:'ease-in',fill:'forwards'});
+  if(a){a.onfinish=fin;setTimeout(fin,400);}else fin();
+}
+$('undoBtn').addEventListener('click',()=>{const o=undoSnap;if(!o)return;hideUndo();restoreSnap(o);});
 function pulseAfterChange(){
   if(reduce)return;
   const ring=document.querySelector('.ring');
@@ -789,7 +928,7 @@ function goTo(k){
 /* ---------- disegno ---------- */
 function render(){
   calc=compute(state.hours,today);
-  renderHero();renderWarn();renderDay();renderCal();checkReminder();
+  renderHero();renderWarn();renderDay();renderCal();renderWeeks();checkReminder();
 }
 function renderHero(){
   const p=calc.done/TOTAL;
@@ -909,17 +1048,27 @@ function renderDay(){
       segIn.appendChild(b);
     }
   }
-  segIn.querySelectorAll('button').forEach(b=>b.setAttribute('aria-checked',String(v!==undefined&&Number(b.dataset.v)===v)));
+  if(pendingHalf&&pendingHalf!==k)pendingHalf=null;
+  const fl=v===undefined?null:Math.floor(v);
+  segIn.querySelectorAll('button').forEach(b=>{
+    const n=Number(b.dataset.v),on=fl!==null&&n===fl;
+    b.setAttribute('aria-checked',String(on));
+    const t=on&&v%1?fc(v):String(n);
+    if(b.textContent!==t)b.textContent=t;
+  });
+  $('halfBtn').setAttribute('aria-pressed',String(halfOn(k)));
+  const es=effStatus(k);
+  $('stat').querySelectorAll('button').forEach(b=>b.setAttribute('aria-checked',String(b.dataset.s===es)));
   const seg=$('seg'),th=$('thumb'),wasSet=seg.dataset.set==='1';
   if(v!==undefined){
     if(!wasSet){
       th.style.transition='opacity .2s';
-      th.style.setProperty('--i',String(v));
+      th.style.setProperty('--i',String(fl));
       void th.offsetWidth;
       th.style.transition='';
       anim(th,[{scale:'.5'},{scale:'1'}],{duration:560,fill:'none'});
     }else{
-      th.style.setProperty('--i',String(v));
+      th.style.setProperty('--i',String(fl));
       if(lastV!==null&&lastV!==v)anim(th,[{scale:'1.24 .82'},{scale:'1 1'}],{duration:600,fill:'none'});
     }
   }
@@ -931,8 +1080,9 @@ function renderDay(){
   $('sigChk').disabled=!can;$('sigChk').checked=can&&!!state.signed[k];$('sigUpTo').disabled=!can;
   let sn;
   if(!can)sn=k>key(today)?'La firma si spunta dal giorno stesso.':'Segna prima le ore (0 se eri assente) per poter spuntare la firma.';
-  else if(v===0||(v===undefined&&closedWorkDay(k)))sn='Assenza o chiusura: scrivi “A” nelle note. Firma solo il tutor, tu non firmi.';
-  else sn='Presenza: scrivi “P” (o “SW” se smart working). Firmate tu e il tutor.';
+  else if(es==='A')sn='Assenza o chiusura: scrivi “A” nelle note. Firma solo il tutor, tu non firmi.';
+  else if(es==='SW')sn='Smart working: scrivi “SW” nelle note. Firmate tu e il tutor.';
+  else sn='Presenza: scrivi “P” nelle note. Firmate tu e il tutor.';
   swap($('sigNote'),sn);
 
   let total='';
@@ -953,12 +1103,12 @@ function cellState(d,tk){
   else{
     cls.push(info.kind);
     if(info.end)cls.push('end');
-    if(info.kind==='done'||info.kind==='plan'||info.kind==='proj'){h=info.shown>0?'+'+info.shown:'0';c=String(info.cum);}
+    if(info.kind==='done'||info.kind==='plan'||info.kind==='proj'){h=info.shown>0?'+'+fc(info.shown):'0';c=fc(info.cum);}
     else if(info.kind==='missing'){c='?';}
     if(info.kind==='off'&&(holidayName(d)||isClosed(d)))cls.push('hol');
-    if(info.end){h='+'+info.shown;c=String(TOTAL);}
+    if(info.end){h='+'+fc(info.shown);c=fc(TOTAL);}
     if(info.kind==='done')f=Math.min(1,info.eff/FULL).toFixed(2);
-    if(info.cum!==null&&c&&c!=='?')label+=': '+info.shown+' ore, totale '+info.cum+' su '+TOTAL;
+    if(info.cum!==null&&c&&c!=='?')label+=': '+fq(info.shown)+' ore, totale '+fq(info.cum)+' su '+TOTAL;
   }
   if(isSignable(k)&&!state.signed[k])cls.push('nosig');
   if(k===tk)cls.push('today');
@@ -1011,6 +1161,57 @@ function renderCal(){
   }
 }
 
+/* ---------- riepilogo per settimana ---------- */
+let weeksAll=false;
+const fDay=d=>d.toLocaleDateString('it-IT',{day:'numeric',month:'short'});
+function renderWeeks(){
+  const sec=$('weeksSec'),box=$('weeks'),tk=key(today),rows=[],first=mondayOf(parse(START)),cur=key(mondayOf(today));
+  for(let mon=mondayOf(today),g=0;mon>=first&&g<700;mon=addDays(mon,-7),g++){
+    let sum=0,sw=0,ab=0,miss=0,nos=0,jm=null,js=null;
+    for(let j=0;j<7;j++){
+      const k=key(addDays(mon,j));if(k<START||k>tk)continue;
+      const inf=calc.days[k],v=state.hours[k];
+      if(v!==undefined){sum+=v;if(v>0&&state.status[k]==='SW')sw++;}
+      if(effStatus(k)==='A')ab++;
+      if(inf&&inf.kind==='missing'){miss++;if(!jm)jm=k;}
+      if(isSignable(k)&&!state.signed[k]){nos++;if(!js)js=k;}
+    }
+    if(!(sum>0||sw||ab||miss||nos))continue;
+    const mk=key(mon);
+    rows.push({sum:sum,sw:sw,ab:ab,miss:miss,nos:nos,cur:mk===cur,jump:jm||js||(mk<START?START:mk),
+      label:fDay(mon)+' – '+fDay(addDays(mon,6))+(mk===cur?' · in corso':'')});
+  }
+  sec.hidden=!rows.length;
+  const vis=weeksAll?rows:rows.slice(0,6);
+  box.textContent='';
+  vis.forEach(r=>{
+    const b=document.createElement('button');b.type='button';b.className='wk'+(r.cur?' cur':'');b.dataset.k=r.jump;
+    const l=document.createElement('span');l.className='wk-l';
+    const d=document.createElement('span');d.className='wk-d';d.textContent=r.label;l.appendChild(d);
+    const tags=[];
+    if(r.miss)tags.push(['m',r.miss+' da compilare']);
+    if(r.nos)tags.push(['m',r.nos+(r.nos===1?' firma mancante':' firme mancanti')]);
+    if(r.sw)tags.push(['s',r.sw+' SW']);
+    if(r.ab)tags.push(['',r.ab+(r.ab===1?' assenza':' assenze')]);
+    if(tags.length){
+      const t=document.createElement('span');t.className='wk-tags';
+      tags.forEach(x=>{const i=document.createElement('i');if(x[0])i.className=x[0];i.textContent=x[1];t.appendChild(i);});
+      l.appendChild(t);
+    }
+    const h=document.createElement('b');h.className='wk-h';h.textContent=fq(r.sum)+' h';
+    b.appendChild(l);b.appendChild(h);box.appendChild(b);
+  });
+  const more=$('weeksMore');
+  more.hidden=rows.length<=6;
+  more.textContent=weeksAll?'Mostra meno':'Mostra tutte ('+rows.length+')';
+}
+$('weeks').addEventListener('click',e=>{
+  const b=e.target.closest('.wk');if(!b)return;
+  goTo(b.dataset.k);
+  try{window.scrollTo({top:0,behavior:reduce?'auto':'smooth'});}catch(err){}
+});
+$('weeksMore').addEventListener('click',()=>{weeksAll=!weeksAll;renderWeeks();});
+
 /* ---------- promemoria del resoconto settimanale ---------- */
 const mondayOf=d=>addDays(d,-((d.getDay()+6)%7));
 function reminderDay(mon){const order=[4,3,2,1,0,6,5];for(let i=0;i<order.length;i++){const d=addDays(mon,order[i]);if(isWorking(d))return d;}return null;}
@@ -1044,8 +1245,8 @@ function fillReminder(due){
   const name=state.config.recipient;
   $('rmKicker').textContent=due.late?'Resoconto in sospeso':(today.getDay()===5?'Oggi è venerdì':'Fine settimana');
   $('rmTitle').textContent=due.late?'Hai mandato il resoconto '+(due.prev?'della settimana scorsa':'di questa settimana')+(name?' a '+name:'')+'?':'Manda il resoconto'+(name?' a '+name:'');
-  let html='Ore della settimana: <b>'+nf.format(due.sum)+' h</b> · Totale: <b>'+nf.format(calc.done)+' / '+nf.format(TOTAL)+' h</b>';
-  if(due.miss.length)html+='<br><span class="miss">Prima completa le ore di: '+due.miss.map(d=>fmtShort(d)).join(', ')+'.</span>';
+  let html='<b>'+fq(due.sum)+' h</b> questa settimana · <span class="nw"><b>'+fq(calc.done)+'</b>/'+nf.format(TOTAL)+' h</span>';
+  if(due.miss.length)html+=' · <span class="rm-flag">mancano ore</span><span class="rm-more">Prima completa le ore di: '+due.miss.map(d=>fmtShort(d)).join(', ')+'.</span>';
   $('rmBody').innerHTML=html;
 }
 function checkReminder(){
@@ -1061,17 +1262,20 @@ function checkReminder(){
     rm.timer=null;
     const d2=dueWeek();
     if(!d2||rm.snoozed||!$('sheet').hidden||!$('help').hidden)return;
-    rm.wk=d2.wk;fillReminder(d2);rm.shown=true;el.hidden=false;
+    rm.wk=d2.wk;fillReminder(d2);rm.shown=true;el.hidden=false;document.body.classList.add('rm-on');
     anim(el,[{opacity:0,transform:'translateY(60px) scale(.92)'},{opacity:1,transform:'none'}],{duration:760});
   },900);
 }
 function hideReminder(){
-  const el=$('remind');
+  const el=$('remind');document.body.classList.remove('rm-on');el.classList.remove('open');$('rmTap').setAttribute('aria-expanded','false');
   const done=()=>{el.hidden=true;};
   const a=anim(el,[{opacity:1,transform:'none'},{opacity:0,transform:'translateY(50px) scale(.94)'}],{duration:380,easing:'ease-in',fill:'forwards'});
   if(a){a.onfinish=()=>{done();a.cancel&&a.cancel();};setTimeout(done,600);}else done();
 }
 $('rmLater').addEventListener('click',()=>{rm.snoozed=true;rm.shown=false;hideReminder();});
+function toggleRm(){const el=$('remind'),o=!el.classList.contains('open');el.classList.toggle('open',o);$('rmTap').setAttribute('aria-expanded',String(o));}
+$('rmTap').addEventListener('click',toggleRm);
+$('rmTap').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();toggleRm();}});
 $('rmDone').addEventListener('click',()=>{
   if(!rm.wk)return;
   state.sent[rm.wk]=true;state.updated=Date.now();save();
@@ -1084,17 +1288,19 @@ const bkMsg=(t,err)=>{const el=$('bkMsg');el.textContent=t;el.className=err?'err
 function openSheet(mode){
   sheetMode=mode;const sh=$('sheet');renderAcct();
   sh.classList.toggle('setup',mode==='setup');
-  const c=state.config||{name:'',start:key(today),total:800,perDay:8,days:[1,2,3,4,5],closed:[],recipient:'',remind:true,signs:true};
+  const c=state.config||DEFAULT_CFG();
   $('shTitle').textContent=mode==='setup'?'Benvenuto':'Impostazioni';
   $('shLead').textContent=mode==='setup'
-    ?'Dimmi quando inizia il tirocinio, quante ore fai al giorno e quante ore devi fare in tutto. Scegli i giorni della settimana in cui lavori: il calendario salta gli altri e le festività italiane.'
+    ?'Dimmi quando inizia il tirocinio e quante ore fai al giorno. Poi scegli: o sai le ore totali, o sai la data di fine. Basta una cosa, l’altra la calcolo io.'
     :'Cambiare queste voci non cancella le ore già segnate.';
   $('bkTitle').textContent=mode==='setup'?'Hai già un backup?':'Backup';
+  $('advLbl').textContent=mode==='setup'?'Opzioni avanzate e importa backup':'Opzioni avanzate';
   $('fName').value=c.name;$('fStart').value=c.start;$('fTotal').value=String(c.total);
   $('fPerDay').value=String(c.perDay);$('fRecipient').value=c.recipient||'';$('fRemind').checked=c.remind!==false;$('fSigns').checked=c.signs!==false;
   draftDays=c.days.slice();renderDays();draftClosed=c.closed.map(r=>({a:r.a,b:r.b}));$('cFrom').value='';$('cTo').value='';$('closedMsg').textContent='';renderClosed();
   $('bkLead').textContent=(cloud&&cloud.user)?'I tuoi dati sono già sincronizzati con il tuo account Google. Il backup è una copia di sicurezza in più.':'I dati restano solo in questo browser. Se cambi telefono o cancelli i dati del browser li perdi: ogni tanto salva un backup.';
-  $('shErr').textContent='';bkMsg('');$('bkText').value='';resetBtnLabel();$('fEnd').dataset.manual='';$('fEnd').value=endForTotal(c.start,c.total,c.perDay);rangeHint();
+  $('shErr').textContent='';bkMsg('');$('bkText').value='';resetBtnLabel();$('fEnd').value=endForTotal(c.start,c.total,c.perDay);
+  setAdv(false,true);setMode('total',true);
   sh.hidden=false;document.body.style.overflow='hidden';
   anim(sh,[{opacity:0},{opacity:1}],{duration:260,easing:'ease'});
   anim($('sheetCard'),[{opacity:0,transform:'translateY(44px) scale(.94)'},{opacity:1,transform:'none'}],{duration:640});
@@ -1111,37 +1317,49 @@ function endForTotal(start,total,per){
     return last?key(last):'';
   });
 }
-function rangeHint(){
-  const a=$('fStart').value,b=$('fEnd').value,h=$('rangeHint');
-  if(validDate(a)&&validDate(b)){
-    if(b<a)h.textContent='L’ultimo giorno è prima del primo: controlla le date.';
-    else{const n=countWork(a,b);h.textContent=n+' giorni di tirocinio × '+perDayVal()+' h, senza festività italiane e chiusure. Puoi correggere il totale a mano.';}
-  }else h.textContent='Scegli le due date e calcolo io le ore, oppure scrivi il totale.';
-}
-function onDates(){
-  const a=$('fStart').value,b=$('fEnd').value;
-  if(validDate(a)&&validDate(b)&&b>=a){
-    const t=countWork(a,b)*perDayVal();
-    if(t>=1&&t<=5000)$('fTotal').value=String(t);
+let rangeMode='total';
+function refreshDerived(soft){
+  const a=$('fStart').value,h=$('rangeHint'),per=perDayVal();
+  if(!validDate(a)){h.textContent='Scegli il primo giorno: il resto lo calcolo io.';return;}
+  if(!draftDays.length){h.textContent='Scegli almeno un giorno della settimana.';return;}
+  if(rangeMode==='total'){
+    const t=Number($('fTotal').value);
+    if(!(Number.isInteger(t)&&t>=1&&t<=5000)){h.textContent='Scrivi le ore totali (da 1 a 5000).';return;}
+    const e=endForTotal(a,t,per);$('fEnd').value=e;
+    h.innerHTML=e?'Finisci il <b>'+fmtFull(parse(e))+'</b>, senza festività e chiusure.':'';
+  }else{
+    const b=$('fEnd').value;
+    if(!validDate(b)){h.textContent='Scegli l’ultimo giorno: le ore le calcolo io.';return;}
+    if(b<a){h.textContent='L’ultimo giorno è prima del primo: controlla le date.';return;}
+    const n=countWork(a,b),t=n*per;
+    if(soft){h.innerHTML='Per ora sono <b>'+nf.format(Number($('fTotal').value)||0)+' ore</b>. Cambia la data e le ricalcolo.';return;}
+    $('fTotal').value=String(t);
+    h.innerHTML=n+' giorni di tirocinio × '+per+' h = <b>'+nf.format(t)+' ore</b>, senza festività e chiusure.';
   }
-  rangeHint();
 }
-function onTotal(){
-  const a=$('fStart').value,t=Number($('fTotal').value);
-  if(validDate(a)&&Number.isInteger(t)&&t>=1&&t<=5000)$('fEnd').value=endForTotal(a,t,perDayVal());
-  rangeHint();
+const recalcFromState=()=>refreshDerived(false);
+function setMode(m,instant){
+  rangeMode=m;
+  $('modeSw').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.m===m)));
+  $('fldTotal').hidden=m!=='total';$('fldEnd').hidden=m!=='end';
+  if(!instant)anim($(m==='total'?'fldTotal':'fldEnd'),[{opacity:0,transform:'translateY(8px)'},{opacity:1,transform:'none'}],{duration:480});
+  refreshDerived(true);
 }
-/* se cambiano ore al giorno o chiusure, resta fisso quello che l'utente ha scelto per ultimo: le date se le ha scelte lui, altrimenti il totale */
-function recalcFromState(){if($('fEnd').dataset.manual)onDates();else onTotal();}
-$('fStart').addEventListener('change',()=>{
-  const a=$('fStart').value,t=Number($('fTotal').value);
-  if(validDate(a)&&Number.isInteger(t)&&t>=1&&t<=5000&&!$('fEnd').dataset.manual)$('fEnd').value=endForTotal(a,t,perDayVal());
-  else onDates();
-  rangeHint();
+$('modeSw').addEventListener('click',e=>{const b=e.target.closest('button');if(b&&b.dataset.m!==rangeMode)setMode(b.dataset.m);});
+['change','input'].forEach(ev=>{
+  $('fStart').addEventListener(ev,()=>refreshDerived(false));
+  $('fEnd').addEventListener(ev,()=>refreshDerived(false));
 });
-$('fEnd').addEventListener('change',()=>{$('fEnd').dataset.manual='1';onDates();});
-$('fTotal').addEventListener('input',()=>{$('fEnd').dataset.manual='';onTotal();});
-$('fPerDay').addEventListener('input',recalcFromState);
+$('fTotal').addEventListener('input',()=>refreshDerived(false));
+$('fPerDay').addEventListener('input',()=>refreshDerived(false));
+function setAdv(show,instant){
+  const el=$('adv');$('advBtn').setAttribute('aria-expanded',String(show));
+  if(instant){
+    if(el._col){if(el._col.cancel)el._col.cancel();clearTimeout(el._colT);el._col=null;el.style.overflow='';}
+    el.hidden=!show;
+  }else setShown(el,show,12);
+}
+$('advBtn').addEventListener('click',()=>{const el=$('adv');setAdv(el.hidden||!!el._col);});
 function renderDays(){
   $('daysRow').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(draftDays.indexOf(Number(b.dataset.d))>=0)));
 }
@@ -1150,7 +1368,6 @@ $('daysRow').addEventListener('click',e=>{
   const n=Number(b.dataset.d),i=draftDays.indexOf(n);
   if(i>=0)draftDays.splice(i,1);else draftDays.push(n);
   renderDays();
-  if(!draftDays.length){$('rangeHint').textContent='Scegli almeno un giorno della settimana.';return;}
   recalcFromState();
 });
 const fmtChip=k=>parse(k).toLocaleDateString('it-IT',{day:'numeric',month:'short'});
@@ -1182,12 +1399,12 @@ function closeSheet(){
   const a=anim($('sheetCard'),[{opacity:1,transform:'none'},{opacity:0,transform:'translateY(28px) scale(.96)'}],{duration:240,easing:'ease-in',fill:'forwards'});
   if(a){const fin=()=>{done();if(a.cancel)a.cancel();};a.onfinish=fin;setTimeout(fin,450);}else done();
 }
-function backupText(){return JSON.stringify({v:1,config:state.config,hours:state.hours,sent:state.sent,signed:state.signed},null,1);}
+function backupText(){return JSON.stringify({v:1,config:state.config,hours:state.hours,sent:state.sent,signed:state.signed,status:state.status},null,1);}
 function doImport(text){
   try{
     const o=JSON.parse(text),cfg=validateConfig(o&&o.config);
     if(!cfg)throw new Error('config');
-    state.config=cfg;state.hours=clean(o.hours);state.sent=cleanSent(o.sent);state.signed=cleanSent(o.signed);state.updated=Date.now();
+    state.config=cfg;state.hours=clean(o.hours);state.sent=cleanSent(o.sent);state.signed=cleanSent(o.signed);state.status=cleanStatus(o.status);state.updated=Date.now();
     applyConfig(cfg);save();render();closeSheet();
   }catch(e){bkMsg('Backup non valido. Controlla di aver incollato tutto il testo.',true);}
 }
@@ -1217,13 +1434,18 @@ $('helpBtn').addEventListener('click',openHelp);
 $('helpClose').addEventListener('click',closeHelp);
 $('help').addEventListener('click',e=>{if(e.target===$('help'))closeHelp();});
 $('shSave').addEventListener('click',()=>{
-  const start=$('fStart').value,total=Number($('fTotal').value),endv=$('fEnd').value;
-  if(validDate(start)&&validDate(endv)&&endv<start){$('shErr').textContent='L’ultimo giorno non può essere prima del primo.';return;}
-  if(!validDate(start)){$('shErr').textContent='Scegli il primo giorno del tirocinio.';return;}
-  if(!Number.isInteger(total)||total<1||total>5000){$('shErr').textContent='Le ore totali devono essere un numero intero tra 1 e 5000.';return;}
-  if(!draftDays.length){$('shErr').textContent='Scegli almeno un giorno della settimana in cui fai tirocinio.';return;}
+  const start=$('fStart').value,endv=$('fEnd').value,err=$('shErr');
+  if(!validDate(start)){err.textContent='Scegli il primo giorno del tirocinio.';return;}
+  if(!draftDays.length){err.textContent='Scegli almeno un giorno della settimana in cui fai tirocinio.';return;}
   const per=Number($('fPerDay').value);
-  if(!Number.isInteger(per)||per<1||per>10){$('shErr').textContent='Le ore al giorno devono essere un numero intero tra 1 e 10.';return;}
+  if(!Number.isInteger(per)||per<1||per>10){err.textContent='Le ore al giorno devono essere un numero intero tra 1 e 10.';return;}
+  if(rangeMode==='end'){
+    if(!validDate(endv)){err.textContent='Scegli l’ultimo giorno del tirocinio.';return;}
+    if(endv<start){err.textContent='L’ultimo giorno non può essere prima del primo.';return;}
+    if(!countWork(start,endv)){err.textContent='Tra queste due date non ci sono giorni di tirocinio.';return;}
+  }
+  const total=Number($('fTotal').value);
+  if(!Number.isInteger(total)||total<1||total>5000){err.textContent='Le ore totali devono essere un numero intero tra 1 e 5000.';return;}
   const cfg=validateConfig({name:$('fName').value,start:start,total:total,perDay:per,days:draftDays,closed:draftClosed,recipient:$('fRecipient').value,remind:$('fRemind').checked,signs:$('fSigns').checked});
   state.config=cfg;applyConfig(cfg);state.updated=Date.now();save();render();closeSheet();
 });
@@ -1272,7 +1494,7 @@ $('resetBtn').addEventListener('click',async()=>{
     }catch(e){bkMsg('Non riesco a cancellare i dati online (sei offline?). Riprova.',true);onUser(cloud.user);return;}
   }
   try{localStorage.removeItem(LS);}catch(e){}
-  state.config=null;state.hours={};state.sent={};state.signed={};state.updated=0;
+  state.config=null;state.hours={};state.sent={};state.signed={};state.status={};state.updated=0;
   applyConfig(DEFAULT_CFG());
   setSync('fresh');render();openSheet('setup');
   if(cloud&&cloud.user)onUser(cloud.user);
@@ -1316,7 +1538,7 @@ function onUser(u){
   if(!u){setSync(navigator.onLine===false?'offline':'signedout');renderAcct();return;}
   if(state.owner&&state.owner!==u.uid){
     /* un altro account su questo dispositivo: non mescolo i dati */
-    state.config=null;state.hours={};state.sent={};state.signed={};state.updated=0;
+    state.config=null;state.hours={};state.sent={};state.signed={};state.status={};state.updated=0;
     try{localStorage.removeItem(LS);}catch(e){}
     applyConfig(DEFAULT_CFG());render();
   }
@@ -1328,9 +1550,9 @@ function onUser(u){
   cloud.unsub=cloud.fsM.onSnapshot(cloud.ref,{includeMetadataChanges:true},onSnap,()=>setSync('error'));
   if(!state.config&&$('sheet').hidden)openSheet('setup');
 }
-function adoptRemote(cfg,hours,sent,signed,upd){
+function adoptRemote(cfg,hours,sent,signed,status,upd){
   const same=state.config&&JSON.stringify(state.config)===JSON.stringify(cfg);
-  state.config=cfg;state.hours=hours;state.sent=sent;state.signed=signed;state.updated=upd;saveLocal();
+  state.config=cfg;state.hours=hours;state.sent=sent;state.signed=signed;state.status=status;state.updated=upd;saveLocal();
   if(!same)applyConfig(cfg);
   render();
   if(!$('sheet').hidden&&sheetMode==='setup')closeSheet();
@@ -1343,7 +1565,7 @@ function onSnap(snap){
   const d=snap.exists()?snap.data():null;
   const rc=d?validateConfig(d.config):null,ru=d?(Number(d.updated)||0):0;
   if(rc&&(!state.config||ru>state.updated)){
-    adoptRemote(rc,clean(d.hours),cleanSent(d.sent),cleanSent(d.signed),ru);
+    adoptRemote(rc,clean(d.hours),cleanSent(d.sent),cleanSent(d.signed),cleanStatus(d.status),ru);
   }else if(state.config&&(!rc||ru<state.updated)){
     pushRemote();return;
   }
@@ -1352,7 +1574,7 @@ function onSnap(snap){
 function pushRemote(){
   if(!cloud||!cloud.user||!cloud.ref||!state.config)return;
   setSync('saving');
-  cloud.fsM.setDoc(cloud.ref,{config:state.config,hours:state.hours,sent:state.sent,signed:state.signed,updated:state.updated}).catch(()=>setSync('error'));
+  cloud.fsM.setDoc(cloud.ref,{config:state.config,hours:state.hours,sent:state.sent,signed:state.signed,status:state.status,updated:state.updated}).catch(()=>setSync('error'));
 }
 $('signIn').addEventListener('click',()=>{
   const err=$('acctErr');err.textContent='';
@@ -1371,9 +1593,19 @@ $('sync').addEventListener('click',()=>openSheet('settings'));
 /* ---------- eventi ---------- */
 $('segIn').addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;
-  setHours(state.sel,Number(b.dataset.v));
+  const k=state.sel,n=Number(b.dataset.v);
+  setHours(k,Math.min(12,n+(halfOn(k)?0.5:0)));
 });
-$('clearBtn').addEventListener('click',()=>setHours(state.sel,null));
+$('halfBtn').addEventListener('click',()=>{
+  const k=state.sel,v=state.hours[k];
+  if(v!==undefined)setHours(k,v%1?Math.floor(v):Math.min(12,v+0.5));
+  else{pendingHalf=pendingHalf===k?null:k;renderDay();}
+});
+$('stat').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setStatus(state.sel,b.dataset.s);});
+$('clearBtn').addEventListener('click',()=>{
+  const k=state.sel;if(state.hours[k]===undefined)return;
+  const sn=snap([k]);setHours(k,null);showUndo('Giorno azzerato',sn);
+});
 $('todayBtn').addEventListener('click',()=>goTo(key(today)<START?START:key(today)));
 $('grid').addEventListener('click',e=>{
   const b=e.target.closest('.cell');if(!b||!b.dataset.k)return;
@@ -1392,6 +1624,7 @@ document.addEventListener('change',e=>{
 });
 $('sigChk').addEventListener('change',()=>{
   const k=state.sel;if(!isSignable(k))return;
+  hideUndo();
   if($('sigChk').checked)state.signed[k]=true;else delete state.signed[k];
   state.updated=Date.now();save();render();
 });
@@ -1403,8 +1636,11 @@ $('sigUpTo').addEventListener('click',()=>{
     clearTimeout(sigArm);sigArm=setTimeout(()=>{b.dataset.armed='0';b.textContent='Firmati tutti fino a qui';},4000);return;
   }
   clearTimeout(sigArm);b.dataset.armed='0';b.textContent='Firmati tutti fino a qui';
-  signableKeys().forEach(k=>{if(k<=state.sel)state.signed[k]=true;});
+  const ks=signableKeys().filter(k=>k<=state.sel&&!state.signed[k]),sn=snap(ks);
+  hideUndo();
+  ks.forEach(k=>{state.signed[k]=true;});
   state.updated=Date.now();save();render();
+  if(ks.length)showUndo('Firmati '+ks.length+(ks.length===1?' giorno':' giorni'),sn);
 });
 document.addEventListener('visibilitychange',()=>{
   if(document.visibilityState!=='visible')return;
@@ -1415,7 +1651,7 @@ document.addEventListener('visibilitychange',()=>{
 /* ---------- avvio ---------- */
 const saved=load();
 if(saved){
-  state.config=saved.config;state.hours=saved.hours;state.sent=saved.sent;state.signed=saved.signed;state.updated=saved.updated;state.owner=saved.owner;
+  state.config=saved.config;state.hours=saved.hours;state.sent=saved.sent;state.signed=saved.signed;state.status=saved.status;state.updated=saved.updated;state.owner=saved.owner;
   applyConfig(saved.config);setSync(FB?'signedout':'ok');render();
 }else{
   applyConfig(DEFAULT_CFG());
