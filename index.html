@@ -216,6 +216,7 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;transi
 .cell.end.today{box-shadow:inset 0 1.5px 0 rgba(255,255,255,.9),0 0 22px rgba(255,170,70,.75),0 0 0 1.5px #fff}
 .legend{display:flex;flex-wrap:wrap;gap:6px 14px;margin:14px 4px 0;font-size:12px;color:var(--ink-2)}
 .legend span{display:inline-flex;align-items:center;gap:6px}
+.legend span[hidden]{display:none}
 .legend i{width:12px;height:12px;border-radius:4px;display:inline-block}
 .lg-done{background:linear-gradient(165deg,rgba(255,174,74,.55),rgba(255,122,47,.3));border:1px solid rgba(255,190,110,.5)}
 .lg-proj{border:1px dashed rgba(95,227,214,.7);background:rgba(95,227,214,.12)}
@@ -274,6 +275,40 @@ textarea{resize:vertical;font-size:13px}
 .acct[hidden]{display:none}
 .acct .lbl{margin-bottom:2px}
 
+/* guida regole + punto di domanda luminoso */
+.wrap{padding-bottom:calc(max(32px,env(safe-area-inset-bottom)) + 72px)}
+.remind{padding-right:78px}
+.help-fab{position:fixed;z-index:9;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));width:52px;height:52px;border-radius:50%;
+  font-family:var(--font-display);font-weight:700;font-size:27px;line-height:1;color:#2b1200;
+  background:linear-gradient(165deg,rgba(255,228,184,.98),rgba(255,150,70,.95));border:1px solid rgba(255,255,255,.65);
+  box-shadow:inset 0 1.5px 0 rgba(255,255,255,.9),0 0 0 0 rgba(255,170,70,.55),0 10px 24px -8px rgba(255,120,40,.75);
+  animation:fab 2.8s ease-in-out infinite}
+@keyframes fab{
+  0%,100%{box-shadow:inset 0 1.5px 0 rgba(255,255,255,.9),0 0 0 0 rgba(255,170,70,.55),0 0 14px 1px rgba(255,170,70,.35),0 10px 24px -8px rgba(255,120,40,.75)}
+  55%{box-shadow:inset 0 1.5px 0 rgba(255,255,255,.9),0 0 0 14px rgba(255,170,70,0),0 0 30px 6px rgba(255,170,70,.6),0 10px 24px -8px rgba(255,120,40,.75)}}
+.help-fab:active{transform:scale(.86)}
+.help-card{max-width:520px}
+.help-card .kick{color:var(--amber)}
+.help-card h3{font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--ink-2);margin-top:6px}
+.help-card ul{display:flex;flex-direction:column;gap:9px;padding-left:18px;font-size:14px;line-height:1.45;color:var(--ink)}
+.help-card li::marker{color:var(--amber)}
+.help-card .tag{display:inline-block;padding:0 6px;border-radius:7px;background:rgba(255,174,74,.22);border:1px solid rgba(255,190,110,.4);font-weight:700}
+.help-card .hl{background:linear-gradient(transparent 62%,rgba(255,174,74,.32) 0)}
+.help-tip{padding:12px 14px;border-radius:18px;font-size:13px;line-height:1.4;background:rgba(95,227,214,.1);border:1px solid rgba(95,227,214,.35);color:var(--ink)}
+@media (prefers-reduced-motion:reduce){.help-fab{animation:none}}
+/* firme sul modulo */
+.warns{display:flex;flex-direction:column;gap:10px}
+.warns[hidden]{display:none}
+.warn.sig-warn{background:linear-gradient(145deg,rgba(255,174,74,.28),rgba(255,174,74,.08));border-color:rgba(255,196,120,.45)}
+.sig-row{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-top:12px;padding-top:12px;border-top:1px solid rgba(255,255,255,.12)}
+.sig-row[hidden]{display:none}
+#sigNote{flex-basis:100%;font-size:12px;line-height:1.4;color:var(--ink-3);margin:0}
+.sig-row .chk{font-size:14px}
+.sig-row .chk:has(input:disabled){opacity:.5;cursor:default}
+.cell .sig{position:absolute;left:50%;bottom:2px;width:6px;height:6px;margin-left:-3px;border-radius:50%;border:1.5px solid rgba(255,255,255,.9);opacity:0;transform:scale(0);transition:opacity .3s,transform .55s var(--spring)}
+.cell.nosig .sig{opacity:1;transform:scale(1)}
+.cell.end .sig{border-color:#2b1200}
+.lg-sig{border:1.5px solid rgba(255,255,255,.9);border-radius:50%!important;width:9px!important;height:9px!important}
 /* giorni della settimana */
 .days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
 .days button{height:44px;border-radius:14px;font-size:13px;font-weight:700;color:var(--ink);background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.2);box-shadow:inset 0 1px 0 rgba(255,255,255,.25);transition:transform .5s var(--spring),background .25s,color .25s}
@@ -359,7 +394,10 @@ button.warn:active:not(:disabled){transform:scale(.97)}
     </div>
   </header>
 
-  <button class="warn" id="warn" type="button" hidden></button>
+  <div class="warns" id="warns" hidden>
+    <button class="warn" id="warn" type="button" hidden></button>
+    <button class="warn sig-warn" id="warnSig" type="button" hidden></button>
+  </div>
 
   <section class="glass" aria-labelledby="dayTitle">
     <div class="day-head">
@@ -374,6 +412,11 @@ button.warn:active:not(:disabled){transform:scale(.97)}
       <div class="seg-in" id="segIn">
         <span class="thumb" id="thumb" aria-hidden="true"></span>
       </div>
+    </div>
+    <div class="sig-row" id="sigRow" hidden>
+      <label class="chk"><input id="sigChk" type="checkbox"><span>Firmato dal tutor sul modulo</span></label>
+      <button class="link" id="sigUpTo" type="button">Firmati tutti fino a qui</button>
+      <p id="sigNote"></p>
     </div>
     <div class="day-foot">
       <span id="dayTotal"></span>
@@ -394,10 +437,45 @@ button.warn:active:not(:disabled){transform:scale(.97)}
       <span><i class="lg-done"></i>Fatte</span>
       <span><i class="lg-proj"></i>Previste</span>
       <span><i class="lg-miss"></i>Da compilare</span>
+      <span id="lgSig"><i class="lg-sig"></i>Firma mancante</span>
       <span><i class="lg-end"></i><span id="lgEnd">800 ore</span></span>
     </div>
   </section>
 </main>
+
+<button class="help-fab" id="helpBtn" type="button" aria-label="Regole del registro presenze" aria-haspopup="dialog">?</button>
+
+<!-- guida: regole del registro presenze -->
+<div class="sheet" id="help" hidden>
+  <div class="sheet-card help-card glass" id="helpCard" role="dialog" aria-modal="true" aria-labelledby="helpTitle" tabindex="-1">
+    <div class="lbl kick">ITS TTF · tirocinio</div>
+    <h2 id="helpTitle">Regole del registro presenze</h2>
+    <p class="sub">Le istruzioni del documento ufficiale, per quando ti dimentichi come si compila.</p>
+    <h3>Il registro</h3>
+    <ul>
+      <li>Lo <b>stampa l’azienda il primo giorno</b> di tirocinio. Lo studente lo <b>compila ogni giorno</b> e lo <b>firma in modo leggibile</b> (niente sigle), come il tutor aziendale.</li>
+      <li>L’originale cartaceo va <b>restituito a fine tirocinio tramite lo studente</b>.</li>
+      <li>Nel progetto formativo è indicato il <b class="hl">9/4/2027</b> come data ultima entro cui terminare le 800 ore: è un macro periodo utile per svolgere l’intero tirocinio e dà qualche giornata di agio per recuperare eventuali assenze. Per il raggiungimento del monte ore <b>fa fede il tracciamento ore sul foglio presenze</b>.</li>
+      <li>L’allievo ha l’onere di <b class="hl">raccogliere puntualmente tutte le firme</b> e di conservare con cura il documento cartaceo in un luogo sicuro.</li>
+    </ul>
+    <h3>Come si compila</h3>
+    <ul>
+      <li>A <b>penna blu o nera</b>, non in digitale.</li>
+      <li><b class="hl">Ogni settimana</b> manda la <b>foto del registro compilato su Teams</b>, anche senza la firma del tutor: serve per il monitoraggio.</li>
+      <li><b>Assenza o chiusura aziendale:</b> scrivi <span class="tag">A</span> nella colonna note.</li>
+      <li><b class="hl">In caso di assenza lo studente non firma</b>: la firma è richiesta soltanto al tutor aziendale.</li>
+      <li><b>Presenza:</b> <span class="tag">P</span> oppure <span class="tag">SW</span> per lo smart working.</li>
+      <li>Le attività si riscrivono ogni giorno, senza virgolette.</li>
+      <li>Se sbagli, <b>barra senza cancellare</b> e riscrivi a fianco.</li>
+      <li>Gli orari vanno in <b>multipli di mezz’ora</b>, niente quarti d’ora o minuti.</li>
+      <li>Meglio un orario regolare, per esempio 9–13 / 14–18.</li>
+      <li>Controlla sempre che il <b>totale ore giornaliere e per pagina</b> sia giusto.</li>
+      <li>C’è una <b>pagina vuota</b> per recuperare le assenze. Se non basta, si può ristampare l’ultima pagina aggiornando la numerazione.</li>
+    </ul>
+    <div class="help-tip"><b>In questa pagina:</b> la firma del tutor serve <b>ogni giorno, assenze comprese</b>. La spunti nella casella “Firmato dal tutor sul modulo”.</div>
+    <div class="sheet-actions"><button class="pill primary" id="helpClose" type="button">Ho capito</button></div>
+  </div>
+</div>
 
 <!-- promemoria del venerdì -->
 <div class="remind glass" id="remind" role="status" hidden>
@@ -448,6 +526,7 @@ button.warn:active:not(:disabled){transform:scale(.97)}
       </div>
       <div class="field"><label for="fRecipient">Resoconto del venerdì a…</label><input id="fRecipient" type="text" maxlength="30" placeholder="Es. Natalia" autocomplete="off"></div>
       <label class="chk"><input id="fRemind" type="checkbox" checked><span>Ricordami ogni venerdì di mandare il resoconto</span></label>
+      <label class="chk"><input id="fSigns" type="checkbox" checked><span>Tieni traccia delle firme del tutor sul modulo ore</span></label>
     </div>
     <p class="err" id="shErr" role="alert"></p>
     <div class="sheet-actions">
@@ -539,7 +618,7 @@ const fmtShort=d=>d.toLocaleDateString('it-IT',{weekday:'short',day:'numeric',mo
 const LS='ore-tirocinio-v1';
 
 let today=startOfDay(new Date());
-const state={config:null,hours:{},sent:{},updated:0,owner:null,sel:key(today),view:{y:today.getFullYear(),m:today.getMonth()}};
+const state={config:null,hours:{},sent:{},signed:{},updated:0,owner:null,sel:key(today),view:{y:today.getFullYear(),m:today.getMonth()}};
 let calc=null;
 let cloud=null,cloudFailed=false;
 let ringReady=false,warnHTML='',lastV=null,lastTotal='',firstDay=true,gridKey=null,slideDir=0;
@@ -590,7 +669,7 @@ function validateConfig(c){
   });
   closed.sort((x,y)=>x.a<y.a?-1:x.a>y.a?1:0);
   return{name:String(c.name||'').trim().slice(0,40),start:start,total:total,perDay:per,days:days,closed:closed,
-    recipient:String(c.recipient||'').trim().slice(0,30),remind:c.remind!==false};
+    recipient:String(c.recipient||'').trim().slice(0,30),remind:c.remind!==false,signs:c.signs!==false};
 }
 function clean(h){
   const o={};
@@ -601,7 +680,7 @@ function clean(h){
 }
 function cleanSent(h){
   const o={};let n=0;
-  for(const k in (h||{}))if(validDate(k)&&h[k]===true&&n++<400)o[k]=true;
+  for(const k in (h||{}))if(validDate(k)&&h[k]===true&&n++<1500)o[k]=true;
   return o;
 }
 function setSync(s){
@@ -610,7 +689,7 @@ function setSync(s){
 }
 function saveLocal(){
   try{
-    localStorage.setItem(LS,JSON.stringify({v:1,config:state.config,hours:state.hours,sent:state.sent,updated:state.updated,owner:state.owner}));
+    localStorage.setItem(LS,JSON.stringify({v:1,config:state.config,hours:state.hours,sent:state.sent,signed:state.signed,updated:state.updated,owner:state.owner}));
     return true;
   }catch(e){return false;}
 }
@@ -623,10 +702,10 @@ function load(){
   try{
     const o=JSON.parse(localStorage.getItem(LS)||'null');
     const cfg=o&&validateConfig(o.config);
-    return cfg?{config:cfg,hours:clean(o.hours),sent:cleanSent(o.sent),updated:Number(o.updated)||0,owner:o.owner||null}:null;
+    return cfg?{config:cfg,hours:clean(o.hours),sent:cleanSent(o.sent),signed:cleanSent(o.signed),updated:Number(o.updated)||0,owner:o.owner||null}:null;
   }catch(e){return null;}
 }
-const DEFAULT_CFG=()=>({name:'',start:key(today),total:800,perDay:8,days:[1,2,3,4,5],closed:[],recipient:'',remind:true});
+const DEFAULT_CFG=()=>({name:'',start:key(today),total:800,perDay:8,days:[1,2,3,4,5],closed:[],recipient:'',remind:true,signs:true});
 function applyConfig(cfg){
   TOTAL=cfg.total;START=cfg.start;
   const oldFull=FULL;
@@ -705,7 +784,38 @@ function renderHero(){
     swap($('endSub'),'Nei giorni futuri non ci sono ore previste.');
   }
 }
+function closedWorkDay(k){const d=parse(k);return isClosed(d)&&isWorkDay(d)&&!holidayName(d);}
+const signsOn=()=>!!(state.config&&state.config.signs!==false);
+/* giorni del registro: quelli con ore segnate (anche 0 = assenza) e le chiusure in giorni di tirocinio, fino a oggi */
+function signableKeys(){
+  if(!signsOn())return[];
+  const tk=key(today),set={};
+  for(const k in state.hours)if(k>=START&&k<=tk)set[k]=1;
+  const cl=state.config.closed||[];let guard=0;
+  for(let i=0;i<cl.length;i++){
+    for(let d=parse(cl[i].a>START?cl[i].a:START),e=parse(cl[i].b<tk?cl[i].b:tk);d<=e&&guard++<1500;d=addDays(d,1)){
+      const k=key(d);if(closedWorkDay(k))set[k]=1;
+    }
+  }
+  return Object.keys(set).sort();
+}
+const isSignable=k=>signsOn()&&k>=START&&k<=key(today)&&(state.hours[k]!==undefined||closedWorkDay(k));
+const unsignedDays=()=>signableKeys().filter(k=>!state.signed[k]);
+let sigHTML='';
+function renderSigWarn(){
+  const el=$('warnSig'),tk=key(today);
+  const m=unsignedDays().filter(k=>k<tk);
+  if(!m.length){el.hidden=true;sigHTML='';return;}
+  const list=m.length<=4?m.map(k=>fmtShort(parse(k))).join(', '):nf.format(m.length)+' giorni, il primo è '+fmtShort(parse(m[0]));
+  const html='<b>Firme mancanti sul modulo:</b> '+list+'. Completa le firme con il tutor. Tocca per aprire il primo.';
+  if(html!==sigHTML){el.innerHTML=html;sigHTML=html;}
+  el.hidden=false;
+}
 function renderWarn(){
+  renderMissWarn();renderSigWarn();
+  $('warns').hidden=$('warn').hidden&&$('warnSig').hidden;
+}
+function renderMissWarn(){
   const m=calc.missing,el=$('warn');
   if(!m.length){el.hidden=true;warnHTML='';return;}
   const list=m.length<=4?m.map(k=>fmtShort(parse(k))).join(', '):nf.format(m.length)+' giorni';
@@ -754,6 +864,14 @@ function renderDay(){
   seg.dataset.set=v!==undefined?'1':'0';
   lastV=v===undefined?null:v;
   $('clearBtn').disabled=v===undefined;
+  const sg=signsOn(),can=isSignable(k);
+  $('sigRow').hidden=!sg;$('lgSig').hidden=!sg;
+  $('sigChk').disabled=!can;$('sigChk').checked=can&&!!state.signed[k];$('sigUpTo').disabled=!can;
+  let sn;
+  if(!can)sn=k>key(today)?'La firma si spunta dal giorno stesso.':'Segna prima le ore (0 se eri assente) per poter spuntare la firma.';
+  else if(v===0||(v===undefined&&closedWorkDay(k)))sn='Assenza o chiusura: scrivi “A” nelle note. Firma solo il tutor, tu non firmi.';
+  else sn='Presenza: scrivi “P” (o “SW” se smart working). Firmate tu e il tutor.';
+  if($('sigNote').textContent!==sn)$('sigNote').textContent=sn;
 
   let total='';
   if(info&&info.cum!==null){
@@ -780,6 +898,7 @@ function cellState(d,tk){
     if(info.kind==='done')f=Math.min(1,info.eff/FULL).toFixed(2);
     if(info.cum!==null&&c&&c!=='?')label+=': '+info.shown+' ore, totale '+info.cum+' su '+TOTAL;
   }
+  if(isSignable(k)&&!state.signed[k])cls.push('nosig');
   if(k===tk)cls.push('today');
   if(k===state.sel)cls.push('sel');
   return{cls:cls.join(' '),h:h,c:c,label:label,f:f,disabled:k<START};
@@ -817,7 +936,7 @@ function renderCal(){
     const first=new Date(y,m,1),lead=(first.getDay()+6)%7,count=new Date(y,m+1,0).getDate();
     for(let i=0;i<lead;i++)html+='<div></div>';
     for(let n=1;n<=count;n++){
-      html+='<button type="button" class="cell" data-k="'+key(new Date(y,m,n))+'"><span class="n">'+n+'</span><span class="h"></span><span class="c"></span><i class="dot"></i></button>';
+      html+='<button type="button" class="cell" data-k="'+key(new Date(y,m,n))+'"><span class="n">'+n+'</span><span class="h"></span><span class="c"></span><i class="dot"></i><i class="sig"></i></button>';
     }
     const g=$('grid');
     g.innerHTML=html;gridKey=gk;
@@ -875,11 +994,11 @@ function checkReminder(){
   }
   rm.wk=due.wk;
   if(rm.shown){fillReminder(due);return;}
-  if(rm.snoozed||!$('sheet').hidden||rm.timer)return;
+  if(rm.snoozed||!$('sheet').hidden||!$('help').hidden||rm.timer)return;
   rm.timer=setTimeout(()=>{
     rm.timer=null;
     const d2=dueWeek();
-    if(!d2||rm.snoozed||!$('sheet').hidden)return;
+    if(!d2||rm.snoozed||!$('sheet').hidden||!$('help').hidden)return;
     rm.wk=d2.wk;fillReminder(d2);rm.shown=true;el.hidden=false;
     anim(el,[{opacity:0,transform:'translateY(60px) scale(.92)'},{opacity:1,transform:'none'}],{duration:760});
   },900);
@@ -903,14 +1022,14 @@ const bkMsg=(t,err)=>{const el=$('bkMsg');el.textContent=t;el.className=err?'err
 function openSheet(mode){
   sheetMode=mode;const sh=$('sheet');renderAcct();
   sh.classList.toggle('setup',mode==='setup');
-  const c=state.config||{name:'',start:key(today),total:800,perDay:8,days:[1,2,3,4,5],closed:[],recipient:'',remind:true};
+  const c=state.config||{name:'',start:key(today),total:800,perDay:8,days:[1,2,3,4,5],closed:[],recipient:'',remind:true,signs:true};
   $('shTitle').textContent=mode==='setup'?'Benvenuto':'Impostazioni';
   $('shLead').textContent=mode==='setup'
     ?'Dimmi quando inizia il tirocinio, quante ore fai al giorno e quante ore devi fare in tutto. Scegli i giorni della settimana in cui lavori: il calendario salta gli altri e le festività italiane.'
     :'Cambiare queste voci non cancella le ore già segnate.';
   $('bkTitle').textContent=mode==='setup'?'Hai già un backup?':'Backup';
   $('fName').value=c.name;$('fStart').value=c.start;$('fTotal').value=String(c.total);
-  $('fPerDay').value=String(c.perDay);$('fRecipient').value=c.recipient||'';$('fRemind').checked=c.remind!==false;
+  $('fPerDay').value=String(c.perDay);$('fRecipient').value=c.recipient||'';$('fRemind').checked=c.remind!==false;$('fSigns').checked=c.signs!==false;
   draftDays=c.days.slice();renderDays();draftClosed=c.closed.map(r=>({a:r.a,b:r.b}));$('cFrom').value='';$('cTo').value='';$('closedMsg').textContent='';renderClosed();
   $('bkLead').textContent=(cloud&&cloud.user)?'I tuoi dati sono già sincronizzati con il tuo account Google. Il backup è una copia di sicurezza in più.':'I dati restano solo in questo browser. Se cambi telefono o cancelli i dati del browser li perdi: ogni tanto salva un backup.';
   $('shErr').textContent='';bkMsg('');$('bkText').value='';resetBtnLabel();$('fEnd').dataset.manual='';$('fEnd').value=endForTotal(c.start,c.total,c.perDay);rangeHint();
@@ -1001,19 +1120,40 @@ function closeSheet(){
   const a=anim($('sheetCard'),[{opacity:1,transform:'none'},{opacity:0,transform:'translateY(28px) scale(.96)'}],{duration:240,easing:'ease-in',fill:'forwards'});
   if(a){const fin=()=>{done();if(a.cancel)a.cancel();};a.onfinish=fin;setTimeout(fin,450);}else done();
 }
-function backupText(){return JSON.stringify({v:1,config:state.config,hours:state.hours,sent:state.sent},null,1);}
+function backupText(){return JSON.stringify({v:1,config:state.config,hours:state.hours,sent:state.sent,signed:state.signed},null,1);}
 function doImport(text){
   try{
     const o=JSON.parse(text),cfg=validateConfig(o&&o.config);
     if(!cfg)throw new Error('config');
-    state.config=cfg;state.hours=clean(o.hours);state.sent=cleanSent(o.sent);state.updated=Date.now();
+    state.config=cfg;state.hours=clean(o.hours);state.sent=cleanSent(o.sent);state.signed=cleanSent(o.signed);state.updated=Date.now();
     applyConfig(cfg);save();render();closeSheet();
   }catch(e){bkMsg('Backup non valido. Controlla di aver incollato tutto il testo.',true);}
 }
 $('gear').addEventListener('click',()=>openSheet('settings'));
 $('shCancel').addEventListener('click',closeSheet);
 $('sheet').addEventListener('click',e=>{if(e.target===$('sheet')&&sheetMode==='settings')closeSheet();});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('sheet').hidden&&sheetMode==='settings')closeSheet();});
+document.addEventListener('keydown',e=>{
+  if(e.key!=='Escape')return;
+  if(!$('help').hidden)closeHelp();
+  else if(!$('sheet').hidden&&sheetMode==='settings')closeSheet();
+});
+function openHelp(){
+  const h=$('help');if(!h.hidden)return;
+  h.hidden=false;document.body.style.overflow='hidden';
+  anim(h,[{opacity:0},{opacity:1}],{duration:260,easing:'ease'});
+  anim($('helpCard'),[{opacity:0,transform:'translateY(44px) scale(.94)'},{opacity:1,transform:'none'}],{duration:640});
+  $('helpCard').scrollTop=0;h.scrollTop=0;
+  $('helpCard').focus({preventScroll:true});
+}
+function closeHelp(){
+  const h=$('help');if(h.hidden)return;
+  const done=()=>{h.hidden=true;document.body.style.overflow='';checkReminder();};
+  const a=anim($('helpCard'),[{opacity:1,transform:'none'},{opacity:0,transform:'translateY(28px) scale(.96)'}],{duration:240,easing:'ease-in',fill:'forwards'});
+  if(a){const fin=()=>{done();if(a.cancel)a.cancel();};a.onfinish=fin;setTimeout(fin,450);}else done();
+}
+$('helpBtn').addEventListener('click',openHelp);
+$('helpClose').addEventListener('click',closeHelp);
+$('help').addEventListener('click',e=>{if(e.target===$('help'))closeHelp();});
 $('shSave').addEventListener('click',()=>{
   const start=$('fStart').value,total=Number($('fTotal').value),endv=$('fEnd').value;
   if(validDate(start)&&validDate(endv)&&endv<start){$('shErr').textContent='L’ultimo giorno non può essere prima del primo.';return;}
@@ -1022,7 +1162,7 @@ $('shSave').addEventListener('click',()=>{
   if(!draftDays.length){$('shErr').textContent='Scegli almeno un giorno della settimana in cui fai tirocinio.';return;}
   const per=Number($('fPerDay').value);
   if(!Number.isInteger(per)||per<1||per>10){$('shErr').textContent='Le ore al giorno devono essere un numero intero tra 1 e 10.';return;}
-  const cfg=validateConfig({name:$('fName').value,start:start,total:total,perDay:per,days:draftDays,closed:draftClosed,recipient:$('fRecipient').value,remind:$('fRemind').checked});
+  const cfg=validateConfig({name:$('fName').value,start:start,total:total,perDay:per,days:draftDays,closed:draftClosed,recipient:$('fRecipient').value,remind:$('fRemind').checked,signs:$('fSigns').checked});
   state.config=cfg;applyConfig(cfg);state.updated=Date.now();save();render();closeSheet();
 });
 $('bkDownload').addEventListener('click',()=>{
@@ -1070,7 +1210,7 @@ $('resetBtn').addEventListener('click',async()=>{
     }catch(e){bkMsg('Non riesco a cancellare i dati online (sei offline?). Riprova.',true);onUser(cloud.user);return;}
   }
   try{localStorage.removeItem(LS);}catch(e){}
-  state.config=null;state.hours={};state.sent={};state.updated=0;
+  state.config=null;state.hours={};state.sent={};state.signed={};state.updated=0;
   applyConfig(DEFAULT_CFG());
   setSync('fresh');render();openSheet('setup');
   if(cloud&&cloud.user)onUser(cloud.user);
@@ -1114,7 +1254,7 @@ function onUser(u){
   if(!u){setSync(navigator.onLine===false?'offline':'signedout');renderAcct();return;}
   if(state.owner&&state.owner!==u.uid){
     /* un altro account su questo dispositivo: non mescolo i dati */
-    state.config=null;state.hours={};state.sent={};state.updated=0;
+    state.config=null;state.hours={};state.sent={};state.signed={};state.updated=0;
     try{localStorage.removeItem(LS);}catch(e){}
     applyConfig(DEFAULT_CFG());render();
   }
@@ -1126,9 +1266,9 @@ function onUser(u){
   cloud.unsub=cloud.fsM.onSnapshot(cloud.ref,{includeMetadataChanges:true},onSnap,()=>setSync('error'));
   if(!state.config&&$('sheet').hidden)openSheet('setup');
 }
-function adoptRemote(cfg,hours,sent,upd){
+function adoptRemote(cfg,hours,sent,signed,upd){
   const same=state.config&&JSON.stringify(state.config)===JSON.stringify(cfg);
-  state.config=cfg;state.hours=hours;state.sent=sent;state.updated=upd;saveLocal();
+  state.config=cfg;state.hours=hours;state.sent=sent;state.signed=signed;state.updated=upd;saveLocal();
   if(!same)applyConfig(cfg);
   render();
   if(!$('sheet').hidden&&sheetMode==='setup')closeSheet();
@@ -1141,7 +1281,7 @@ function onSnap(snap){
   const d=snap.exists()?snap.data():null;
   const rc=d?validateConfig(d.config):null,ru=d?(Number(d.updated)||0):0;
   if(rc&&(!state.config||ru>state.updated)){
-    adoptRemote(rc,clean(d.hours),cleanSent(d.sent),ru);
+    adoptRemote(rc,clean(d.hours),cleanSent(d.sent),cleanSent(d.signed),ru);
   }else if(state.config&&(!rc||ru<state.updated)){
     pushRemote();return;
   }
@@ -1150,7 +1290,7 @@ function onSnap(snap){
 function pushRemote(){
   if(!cloud||!cloud.user||!cloud.ref||!state.config)return;
   setSync('saving');
-  cloud.fsM.setDoc(cloud.ref,{config:state.config,hours:state.hours,sent:state.sent,updated:state.updated}).catch(()=>setSync('error'));
+  cloud.fsM.setDoc(cloud.ref,{config:state.config,hours:state.hours,sent:state.sent,signed:state.signed,updated:state.updated}).catch(()=>setSync('error'));
 }
 $('signIn').addEventListener('click',()=>{
   const err=$('acctErr');err.textContent='';
@@ -1180,6 +1320,23 @@ $('grid').addEventListener('click',e=>{
 $('prev').addEventListener('click',()=>{const d=new Date(state.view.y,state.view.m-1,1);state.view={y:d.getFullYear(),m:d.getMonth()};slideDir=-1;render();});
 $('next').addEventListener('click',()=>{const d=new Date(state.view.y,state.view.m+1,1);state.view={y:d.getFullYear(),m:d.getMonth()};slideDir=1;render();});
 $('warn').addEventListener('click',()=>{if(calc&&calc.missing.length)goTo(calc.missing[0]);});
+$('warnSig').addEventListener('click',()=>{const m=unsignedDays().filter(k=>k<key(today));if(m.length)goTo(m[0]);});
+$('sigChk').addEventListener('change',()=>{
+  const k=state.sel;if(!isSignable(k))return;
+  if($('sigChk').checked)state.signed[k]=true;else delete state.signed[k];
+  state.updated=Date.now();save();render();
+});
+let sigArm=null;
+$('sigUpTo').addEventListener('click',()=>{
+  const b=$('sigUpTo');
+  if(b.dataset.armed!=='1'){
+    b.dataset.armed='1';b.textContent='Tocca ancora per confermare';
+    clearTimeout(sigArm);sigArm=setTimeout(()=>{b.dataset.armed='0';b.textContent='Firmati tutti fino a qui';},4000);return;
+  }
+  clearTimeout(sigArm);b.dataset.armed='0';b.textContent='Firmati tutti fino a qui';
+  signableKeys().forEach(k=>{if(k<=state.sel)state.signed[k]=true;});
+  state.updated=Date.now();save();render();
+});
 document.addEventListener('visibilitychange',()=>{
   if(document.visibilityState!=='visible')return;
   const t=startOfDay(new Date());
@@ -1189,7 +1346,7 @@ document.addEventListener('visibilitychange',()=>{
 /* ---------- avvio ---------- */
 const saved=load();
 if(saved){
-  state.config=saved.config;state.hours=saved.hours;state.sent=saved.sent;state.updated=saved.updated;state.owner=saved.owner;
+  state.config=saved.config;state.hours=saved.hours;state.sent=saved.sent;state.signed=saved.signed;state.updated=saved.updated;state.owner=saved.owner;
   applyConfig(saved.config);setSync(FB?'signedout':'ok');render();
 }else{
   applyConfig(DEFAULT_CFG());
