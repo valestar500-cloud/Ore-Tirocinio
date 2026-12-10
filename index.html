@@ -165,6 +165,8 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;transi
 .day-foot b{display:inline-block;color:var(--ink);font-variant-numeric:tabular-nums}
 .link{font-size:13px;font-weight:600;color:var(--teal);padding:4px 0}
 .link:disabled{opacity:.35;cursor:default}
+.link.subtle{color:var(--ink-3);font-weight:500}
+.foot-actions{display:flex;align-items:center;gap:16px;flex:none}
 
 /* calendario */
 .cal{padding:16px 12px 14px}
@@ -458,22 +460,22 @@ html[data-season="estate"].sun-on .wrap>.glass:nth-of-type(2)::after{--sd:2.2s}
 .rest-leaf{position:absolute;z-index:4;pointer-events:none;display:block;filter:drop-shadow(0 1.5px 1.5px rgba(0,0,0,.4))}
 .rest-leaf svg{width:100%;height:100%;display:block;fill:currentColor;overflow:visible}
 /* neve sui riquadri e su alcuni pulsanti (solo inverno) */
-html[data-season="inverno"] .wrap>.glass:not(.seasons)::after,html[data-season="inverno"] #todayBtn::after,html[data-season="inverno"] .nav button::after,html[data-season="inverno"] .help-fab::after{
+html[data-season="inverno"] .wrap>.glass:not(.seasons)::after,html[data-season="inverno"] #todayBtn::after,html[data-season="inverno"] .help-fab::after{
   content:"";position:absolute;pointer-events:none;z-index:3;background-repeat:repeat-x;background-position:50% 100%;
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 16' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23ffffff'/%3E%3Cstop offset='1' stop-color='%23cfe6ff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M0 16V10Q8 3 18 8Q28 1 40 7Q52 2 62 8Q74 0 88 7Q100 3 110 8Q116 6 120 10V16Z' fill='url(%23g)'/%3E%3C/svg%3E");
   transform-origin:50% 100%;transform:scaleY(0);opacity:0;filter:drop-shadow(0 1px 1.5px rgba(40,80,140,.45));-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 18%,#000 82%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 18%,#000 82%,transparent 100%)}
 html[data-season="inverno"] .wrap>.glass:not(.seasons)::after{left:24px;right:24px;top:-10px;height:17px;background-size:120px 17px}
-html[data-season="inverno"] #todayBtn::after,html[data-season="inverno"] .nav button::after{left:20%;right:20%;top:-5px;height:8px;background-size:60px 8px}
+html[data-season="inverno"] #todayBtn::after{left:20%;right:20%;top:-5px;height:8px;background-size:60px 8px}
 html[data-season="inverno"] .help-fab::after{left:16%;right:16%;top:-4px;height:9px;background-size:64px 9px}
 html[data-season="inverno"] .nav button,html[data-season="inverno"] #todayBtn,html[data-season="inverno"] .help-fab{position:relative}
 html[data-season="inverno"] .help-fab{position:fixed}
-html[data-season="inverno"].snow-on .wrap>.glass:not(.seasons)::after,html[data-season="inverno"].snow-on #todayBtn::after,html[data-season="inverno"].snow-on .nav button::after,html[data-season="inverno"].snow-on .help-fab::after{animation:snowup 2.8s cubic-bezier(.22,1,.36,1) forwards;animation-delay:var(--sd,1.6s)}
+html[data-season="inverno"].snow-on .wrap>.glass:not(.seasons)::after,html[data-season="inverno"].snow-on #todayBtn::after,html[data-season="inverno"].snow-on .help-fab::after{animation:snowup 2.8s cubic-bezier(.22,1,.36,1) forwards;animation-delay:var(--sd,1.6s)}
 html[data-season="inverno"].snow-on .wrap>.glass:nth-of-type(1)::after{--sd:2.1s}
 html[data-season="inverno"].snow-on .wrap>.glass:nth-of-type(2)::after{--sd:2.6s}
-html[data-season="inverno"].snow-on #todayBtn::after,html[data-season="inverno"].snow-on .nav button::after,html[data-season="inverno"].snow-on .help-fab::after{--sd:3.4s}
+html[data-season="inverno"].snow-on #todayBtn::after,html[data-season="inverno"].snow-on .help-fab::after{--sd:3.4s}
 @keyframes snowup{0%{transform:scaleY(0);opacity:0}30%{opacity:1}100%{transform:scaleY(1);opacity:1}}
 html[data-season="inverno"].snow-on.snow-static .wrap>.glass:not(.seasons)::after{animation:none;transform:none;opacity:1}
-@media (prefers-reduced-motion:reduce){html[data-season="inverno"] .wrap>.glass:not(.seasons)::after,html[data-season="inverno"] #todayBtn::after,html[data-season="inverno"] .nav button::after,html[data-season="inverno"] .help-fab::after{animation:none!important;transform:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){html[data-season="inverno"] .wrap>.glass:not(.seasons)::after,html[data-season="inverno"] #todayBtn::after,html[data-season="inverno"] .help-fab::after{animation:none!important;transform:none;opacity:1}}
 </style>
 </head>
 <body>
@@ -543,7 +545,7 @@ html[data-season="inverno"].snow-on.snow-static .wrap>.glass:not(.seasons)::afte
     </div>
     <div class="day-foot">
       <span id="dayTotal"></span>
-      <button class="link" id="clearBtn" type="button">Azzera giorno</button>
+      <span class="foot-actions"><button class="link subtle" id="closeBtn" type="button" hidden>Segna chiusura</button><button class="link" id="clearBtn" type="button">Azzera giorno</button></span>
     </div>
   </section>
 
@@ -601,7 +603,7 @@ html[data-season="inverno"].snow-on.snow-static .wrap>.glass:not(.seasons)::afte
       <li>Controlla sempre che il <b>totale ore giornaliere e per pagina</b> sia giusto.</li>
       <li>C’è una <b>pagina vuota</b> per recuperare le assenze. Se non basta, si può ristampare l’ultima pagina aggiornando la numerazione.</li>
     </ul>
-    <div class="help-tip"><b>In questa pagina:</b> la firma del tutor serve <b>ogni giorno, assenze comprese</b>. La spunti nella casella “Firmato dal tutor sul modulo”.</div>
+    <div class="help-tip"><b>In questa pagina:</b> la firma del tutor serve <b>ogni giorno, assenze comprese</b>. La spunti nella casella “Firmato dal tutor sul modulo”. Per le chiusure aziendali usa “Segna chiusura” sotto il giorno: non chiedono la firma.</div>
     <div class="sheet-actions"><button class="pill primary" id="helpClose" type="button">Ho capito</button></div>
   </div>
 </div>
@@ -893,7 +895,7 @@ let pendingHalf=null;
 const halfOn=k=>pendingHalf===k||(state.hours[k]!==undefined&&state.hours[k]%1!==0);
 function effStatus(k){
   const v=state.hours[k];
-  if(v===undefined)return closedWorkDay(k)?'A':null;
+  if(v===undefined)return null;
   if(v===0)return 'A';
   return state.status[k]==='SW'?'SW':'P';
 }
@@ -908,6 +910,38 @@ function setHours(k,v){
   const after=levelOf(calc.done);
   pulseAfterChange();
   if(after>before)celebrate(after);
+}
+function applyClosed(arr){
+  state.config.closed=arr;CLOSED=arr.map(r=>[r.a,r.b]);
+  $('fine').textContent='Stima a '+FULL+' ore per ogni tuo giorno di tirocinio, escluse le festività nazionali'+(CLOSED.length?' e i giorni di chiusura.':'.');
+}
+function mergeClosed(list){
+  const a=list.map(r=>({a:r.a,b:r.b})).sort((x,y)=>x.a<y.a?-1:x.a>y.a?1:0),out=[];
+  a.forEach(r=>{const l=out[out.length-1];if(l&&r.a<=key(addDays(parse(l.b),1))){if(r.b>l.b)l.b=r.b;}else out.push(r);});
+  return out;
+}
+function toggleClosed(k){
+  if(!state.config)return;
+  const d=parse(k);if(!isWorkDay(d)||holidayName(d)||k<START)return;
+  const sn=snap([k]),cl=state.config.closed||[];
+  hideUndo();
+  if(isClosed(d)){
+    const out=[];
+    cl.forEach(r=>{
+      if(k<r.a||k>r.b){out.push({a:r.a,b:r.b});return;}
+      if(r.a<k)out.push({a:r.a,b:key(addDays(d,-1))});
+      if(k<r.b)out.push({a:key(addDays(d,1)),b:r.b});
+    });
+    applyClosed(out);
+    state.updated=Date.now();save();render();
+    showUndo('Chiusura tolta',sn);
+    return;
+  }
+  const had=state.hours[k]!==undefined;
+  delete state.hours[k];delete state.status[k];delete state.signed[k];
+  applyClosed(mergeClosed(cl.concat([{a:k,b:k}])));
+  state.updated=Date.now();save();render();
+  showUndo(had?'Giorno segnato come chiusura (ore tolte)':'Giorno segnato come chiusura',sn);
 }
 function setStatus(k,st){
   if(!state.config)return;
@@ -926,11 +960,12 @@ function setStatus(k,st){
 /* annulla (solo l'ultima azione, per qualche secondo) */
 let undoSnap=null,undoTimer=null;
 function snap(keys){
-  const o={keys:keys.slice(),h:{},st:{},sg:{}};
+  const o={keys:keys.slice(),h:{},st:{},sg:{},cl:state.config?JSON.stringify(state.config.closed||[]):undefined};
   keys.forEach(k=>{o.h[k]=state.hours[k];o.st[k]=state.status[k];o.sg[k]=state.signed[k];});
   return o;
 }
 function restoreSnap(o){
+  if(o.cl!==undefined&&state.config&&JSON.stringify(state.config.closed||[])!==o.cl)applyClosed(JSON.parse(o.cl));
   o.keys.forEach(k=>{
     if(o.h[k]===undefined)delete state.hours[k];else state.hours[k]=o.h[k];
     if(o.st[k]===undefined)delete state.status[k];else state.status[k]=o.st[k];
@@ -1020,15 +1055,9 @@ function signableKeys(){
   if(!signsOn())return[];
   const tk=key(today),set={};
   for(const k in state.hours)if(k>=START&&k<=tk)set[k]=1;
-  const cl=state.config.closed||[];let guard=0;
-  for(let i=0;i<cl.length;i++){
-    for(let d=parse(cl[i].a>START?cl[i].a:START),e=parse(cl[i].b<tk?cl[i].b:tk);d<=e&&guard++<1500;d=addDays(d,1)){
-      const k=key(d);if(closedWorkDay(k))set[k]=1;
-    }
-  }
   return Object.keys(set).sort();
 }
-const isSignable=k=>signsOn()&&k>=START&&k<=key(today)&&(state.hours[k]!==undefined||closedWorkDay(k));
+const isSignable=k=>signsOn()&&k>=START&&k<=key(today)&&state.hours[k]!==undefined;
 const unsignedDays=()=>signableKeys().filter(k=>!state.signed[k]);
 let sigHTML='';
 function renderSigWarn(){
@@ -1141,11 +1170,14 @@ function renderDay(){
   seg.dataset.set=v!==undefined?'1':'0';
   lastV=v===undefined?null:v;
   $('clearBtn').disabled=v===undefined;
+  const cb=$('closeBtn'),canClose=k>=START&&isWorkDay(d)&&!holidayName(d);
+  cb.hidden=!canClose;if(canClose)cb.textContent=isClosed(d)?'Togli chiusura':'Segna chiusura';
   const sg=signsOn(),can=isSignable(k);
   $('sigRow').hidden=!sg;$('lgSig').hidden=!sg;
   $('sigChk').disabled=!can;$('sigChk').checked=can&&!!state.signed[k];$('sigUpTo').disabled=!can;
   let sn;
-  if(!can)sn=k>key(today)?'La firma si spunta dal giorno stesso.':'Segna prima le ore (0 se eri assente) per poter spuntare la firma.';
+  if(!can&&isClosed(d)&&isWorkDay(d)&&!holidayName(d)&&v===undefined)sn='Chiusura aziendale: qui non serve la firma. Sul modulo scrivi “A” nelle note.';
+  else if(!can)sn=k>key(today)?'La firma si spunta dal giorno stesso.':'Segna prima le ore (0 se eri assente) per poter spuntare la firma.';
   else if(es==='A')sn='Assenza o chiusura: scrivi “A” nelle note. Firma solo il tutor, tu non firmi.';
   else if(es==='SW')sn='Smart working: scrivi “SW” nelle note. Firmate tu e il tutor.';
   else sn='Presenza: scrivi “P” nelle note. Firmate tu e il tutor.';
@@ -1697,6 +1729,7 @@ $('halfBtn').addEventListener('click',()=>{
   else{pendingHalf=pendingHalf===k?null:k;renderDay();}
 });
 $('stat').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setStatus(state.sel,b.dataset.s);});
+$('closeBtn').addEventListener('click',()=>toggleClosed(state.sel));
 $('clearBtn').addEventListener('click',()=>{
   const k=state.sel;if(state.hours[k]===undefined)return;
   const sn=snap([k]);setHours(k,null);showUndo('Giorno azzerato',sn);
