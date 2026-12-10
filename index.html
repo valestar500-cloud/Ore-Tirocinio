@@ -1186,7 +1186,7 @@ function renderDay(){
   let total='';
   if(info&&info.cum!==null){
     const proj=(info.kind==='proj'||info.kind==='plan'||(info.kind==='off'&&k>=key(today)));
-    total=(proj?'Totale previsto a fine giorno: ':'Totale a fine giorno: ')+'<b>'+nf.format(info.cum)+' / '+nf.format(TOTAL)+' h</b>';
+    total=(proj?'Totale previsto: ':'Totale: ')+'<b>'+nf.format(info.cum)+' / '+nf.format(TOTAL)+' h</b>';
   }else if(info&&info.kind==='after'){total='Dopo le '+nf.format(TOTAL)+' ore.';}
   if(total!==lastTotal){
     const el=$('dayTotal');el.innerHTML=total;lastTotal=total;
