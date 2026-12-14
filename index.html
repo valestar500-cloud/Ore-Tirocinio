@@ -271,6 +271,9 @@ textarea{resize:vertical;font-size:13px}
 .sheet-actions,.btn-row{display:flex;flex-wrap:wrap;gap:8px}
 .err{color:var(--coral);font-size:13px;min-height:18px}
 .ok{color:var(--teal);font-size:13px;min-height:18px}
+.feedback{margin-top:6px;padding-top:14px;border-top:1px solid rgba(255,255,255,.14);display:flex;flex-direction:column;gap:10px}
+.feedback[hidden]{display:none}
+.modesw.three{grid-template-columns:1fr 1fr 1fr}
 .backup{margin-top:6px;padding-top:14px;border-top:1px solid rgba(255,255,255,.14);display:flex;flex-direction:column;gap:10px}
 .link.danger{color:var(--coral);align-self:flex-start}
 .sheet.setup .only-settings,.sheet.setup #shCancel{display:none}
@@ -698,6 +701,16 @@ html[data-season="inverno"].snow-on.snow-static .wrap>.glass:not(.seasons)::afte
       <p class="ok" id="bkMsg" role="status"></p>
       <button class="link danger only-settings" id="resetBtn" type="button">Cancella tutti i dati</button>
     </div>
+    </div>
+    <div class="feedback only-settings" id="fbBox">
+      <div class="lbl">Feedback</div>
+      <p class="sub">Ti manca una funzione o qualcosa non va? Scrivimelo. Per inviarlo serve l’accesso con Google: vedo il tuo nome, così posso risponderti.</p>
+      <div class="modesw three" id="fbKind" role="group" aria-label="Tipo di messaggio">
+        <button type="button" data-k="idea" aria-pressed="true">Idea</button><button type="button" data-k="bug" aria-pressed="false">Problema</button><button type="button" data-k="altro" aria-pressed="false">Altro</button>
+      </div>
+      <textarea id="fbText" rows="3" maxlength="1000" placeholder="Es. Vorrei poter…" aria-label="Il tuo feedback"></textarea>
+      <div class="btn-row"><button class="pill" id="fbSend" type="button">Invia feedback</button></div>
+      <p class="ok" id="fbMsg" role="status"></p>
     </div>
     <p class="err" id="shErr" role="alert"></p>
     <div class="sheet-actions">
@@ -1716,6 +1729,25 @@ $('signIn').addEventListener('click',()=>{
 });
 $('signOut').addEventListener('click',()=>{if(cloud&&cloud.user)cloud.authM.signOut(cloud.auth);});
 $('sync').addEventListener('click',()=>openSheet('settings'));
+
+/* ---------- feedback ---------- */
+let fbKind='idea',fbLast=0;
+const fbMsg=(t,err)=>{const el=$('fbMsg');el.textContent=t;el.className=err?'err':'ok';};
+if(!FB)$('fbBox').hidden=true;
+$('fbKind').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;fbKind=b.dataset.k;$('fbKind').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));});
+$('fbSend').addEventListener('click',async()=>{
+  const txt=$('fbText').value.trim();
+  if(txt.length<5){fbMsg('Scrivi almeno qualche parola.',true);return;}
+  if(!cloud||!cloud.user){fbMsg('Per inviare accedi prima con Google (riquadro Account, in alto).',true);return;}
+  if(navigator.onLine===false){fbMsg('Sei offline: riprova quando c’è connessione.',true);return;}
+  if(Date.now()-fbLast<30000){fbMsg('Hai appena inviato un messaggio: aspetta qualche secondo.',true);return;}
+  const btn=$('fbSend');btn.disabled=true;fbMsg('Invio…');
+  try{
+    await cloud.fsM.addDoc(cloud.fsM.collection(cloud.db,'feedback'),{text:txt.slice(0,1000),kind:fbKind,uid:cloud.user.uid,name:String(cloud.user.displayName||'').slice(0,80),created:Date.now(),v:1});
+    fbLast=Date.now();$('fbText').value='';fbMsg('Inviato, grazie!');
+  }catch(e){fbMsg('Non sono riuscito a inviarlo. Riprova tra poco.',true);}
+  btn.disabled=false;
+});
 
 /* ---------- eventi ---------- */
 $('segIn').addEventListener('click',e=>{
